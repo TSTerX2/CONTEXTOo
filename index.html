@@ -5,53 +5,191 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CONTEXTOo - Word Guessing Game</title>
     <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
     <div class="container">
-        <h1>CONTEXTOo</h1>
+        <div class="logo-container">
+            <h1 class="logo">
+                <span class="logo-letter">C</span>
+                <span class="logo-letter">O</span>
+                <span class="logo-letter">N</span>
+                <span class="logo-letter">T</span>
+                <span class="logo-letter">E</span>
+                <span class="logo-letter">X</span>
+                <span class="logo-letter">T</span>
+                <span class="logo-letter">O</span>
+                <span class="logo-letter logo-accent">o</span>
+            </h1>
+            <p class="tagline">Guess the word, beat the clock!</p>
+        </div>
         
         <!-- Username Entry Screen -->
-        <div id="username-screen" class="screen">
-            <h2>Welcome!</h2>
-            <p>Enter your username to start playing</p>
-            <input type="text" id="username-input" placeholder="Enter username" maxlength="20">
-            <button id="start-btn" onclick="startGame()">Start Game</button>
+        <div id="username-screen" class="screen fade-in">
+            <div class="screen-icon">👤</div>
+            <h2>Welcome, Player!</h2>
+            <p class="screen-description">Enter your username to start your word-guessing adventure</p>
+            <div class="input-wrapper">
+                <input type="text" id="username-input" placeholder="Your awesome username..." maxlength="20">
+                <span class="input-icon">✏️</span>
+            </div>
+            <button id="start-btn" class="btn-primary btn-glow" onclick="startGame()">
+                <span class="btn-text">🎮 Start Game</span>
+                <span class="btn-shine"></span>
+            </button>
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">🏆</span>
+                    <span class="stat-label">Top Score</span>
+                    <span id="top-score" class="stat-value">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">👥</span>
+                    <span class="stat-label">Players</span>
+                    <span id="total-players" class="stat-value">--</span>
+                </div>
+            </div>
         </div>
         
         <!-- Game Screen -->
         <div id="game-screen" class="screen hidden">
             <div class="game-header">
-                <span id="player-name"></span>
-                <span id="timer">Time: 0s</span>
+                <div class="player-badge">
+                    <span class="badge-icon">👤</span>
+                    <span id="player-name">Player</span>
+                </div>
+                <div class="timer-display">
+                    <div class="timer-icon">⏱️</div>
+                    <span id="timer">0:00</span>
+                </div>
             </div>
-            <p class="instructions">Guess the word! The closer your guess, the lower the number.</p>
+            
+            <div class="game-progress">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p class="progress-text">Find the secret word!</p>
+            </div>
+            
+            <p class="instructions">
+                <span class="hint-icon">💡</span>
+                The closer your guess, the lower the number!
+            </p>
+            
             <div class="guess-input-container">
-                <input type="text" id="guess-input" placeholder="Enter your guess">
-                <button onclick="makeGuess()">Guess</button>
+                <div class="input-wrapper game-input">
+                    <input type="text" id="guess-input" placeholder="Type your guess..." autocomplete="off">
+                    <span class="input-icon">🔍</span>
+                </div>
+                <button class="btn-primary btn-guess" onclick="makeGuess()">
+                    <span>Guess</span>
+                    <span class="btn-arrow">→</span>
+                </button>
             </div>
-            <p id="guess-count">Guesses: 0</p>
-            <div id="guesses-list"></div>
-            <button class="secondary-btn" onclick="showLeaderboard()">View Leaderboard</button>
-            <button class="secondary-btn" onclick="giveUp()">Give Up</button>
+            
+            <div class="guess-stats">
+                <div class="stat-badge">
+                    <span class="badge-label">Guesses</span>
+                    <span id="guess-count" class="badge-value">0</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="badge-label">Best Rank</span>
+                    <span id="best-rank" class="badge-value">--</span>
+                </div>
+            </div>
+            
+            <div id="guesses-list" class="guesses-container"></div>
+            
+            <div class="game-actions">
+                <button class="btn-secondary btn-icon" onclick="showLeaderboard()">
+                    <span>🏆</span> Leaderboard
+                </button>
+                <button class="btn-danger btn-icon" onclick="giveUp()">
+                    <span>🏳️</span> Give Up
+                </button>
+            </div>
         </div>
         
         <!-- Win Screen -->
         <div id="win-screen" class="screen hidden">
-            <h2>🎉 Congratulations!</h2>
-            <p id="win-message"></p>
-            <div id="word-definition" class="definition-box"></div>
-            <p id="final-stats"></p>
-            <button onclick="playAgain()">Play Again</button>
-            <button class="secondary-btn" onclick="showLeaderboard()">View Leaderboard</button>
+            <div class="confetti-container" id="confetti"></div>
+            <div class="win-trophy">🏆</div>
+            <h2 class="win-title">Victory!</h2>
+            <p id="win-message" class="win-message"></p>
+            
+            <div id="word-definition" class="definition-box">
+                <div class="definition-header">
+                    <span class="definition-icon">📖</span>
+                    <h3 id="def-word"></h3>
+                </div>
+                <p id="def-text"></p>
+            </div>
+            
+            <div class="win-stats">
+                <div class="win-stat">
+                    <span class="win-stat-icon">⏱️</span>
+                    <span id="win-time" class="win-stat-value"></span>
+                    <span class="win-stat-label">Time</span>
+                </div>
+                <div class="win-stat">
+                    <span class="win-stat-icon">🎯</span>
+                    <span id="win-guesses" class="win-stat-value"></span>
+                    <span class="win-stat-label">Guesses</span>
+                </div>
+                <div class="win-stat">
+                    <span class="win-stat-icon">⭐</span>
+                    <span id="win-rank" class="win-stat-value"></span>
+                    <span class="win-stat-label">Rank</span>
+                </div>
+            </div>
+            
+            <div class="win-actions">
+                <button class="btn-primary btn-glow" onclick="playAgain()">
+                    <span>🎮 Play Again</span>
+                </button>
+                <button class="btn-secondary" onclick="showLeaderboard()">
+                    <span>🏆 Leaderboard</span>
+                </button>
+            </div>
         </div>
         
         <!-- Leaderboard Screen -->
         <div id="leaderboard-screen" class="screen hidden">
-            <h2>🏆 Leaderboard</h2>
-            <p class="leaderboard-subtitle">Fastest Guessers</p>
-            <div id="leaderboard-list"></div>
-            <button onclick="closeLeaderboard()">Back</button>
+            <div class="leaderboard-header">
+                <div class="trophy-icon">🏆</div>
+                <h2>Hall of Fame</h2>
+                <p class="leaderboard-subtitle">Fastest Word Hunters</p>
+            </div>
+            
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" onclick="switchTab('all')">All Time</button>
+                <button class="tab-btn" onclick="switchTab('today')">Today</button>
+            </div>
+            
+            <div id="leaderboard-list" class="leaderboard-container"></div>
+            
+            <button class="btn-secondary btn-back" onclick="closeLeaderboard()">
+                <span>←</span> Back to Game
+            </button>
         </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-icon" class="toast-icon"></span>
+        <span id="toast-message" class="toast-message"></span>
     </div>
     
     <script src="game.js"></script>

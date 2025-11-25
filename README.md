@@ -1,40 +1,64 @@
-# CONTEXTOo
+# CONTEXTOo 🎮
 
-A Contexto-like word guessing game with a scoped word list, leaderboard, and word definitions.
+A beautiful, interactive Contexto-like word guessing game with SQLite database for persistent leaderboards.
 
-## Features
+## ✨ Features
 
-- **Word Guessing Game**: Guess the secret word! The closer your guess, the lower the rank number.
-- **Scoped Word List**: The game uses a curated list of words: inventor, researcher, operate, electronics, admire, admit, advertise, afford.
-- **Username Entry**: Enter your username before starting each game session.
-- **Timer**: Track how fast you can guess the word - timing starts when you begin a new game.
-- **Leaderboard**: See who guessed the fastest! Rankings are sorted by time.
-- **Word Definitions**: When you guess correctly, the game displays the definition of the word.
+- **🎯 Word Guessing Game**: Guess the secret word! The closer your guess, the lower the rank number.
+- **📚 Scoped Word List**: Curated words: inventor, researcher, operate, electronics, admire, admit, advertise, afford.
+- **👤 Username Entry**: Enter your username before starting each game session.
+- **⏱️ Timer**: Real-time timer tracks how fast you can guess the word.
+- **🏆 Leaderboard**: Persistent leaderboard with SQLite database - see who guessed the fastest!
+- **📖 Word Definitions**: When you guess correctly, see the definition of the word.
+- **🎨 Beautiful UI**: Modern, animated interface with particle effects and smooth transitions.
+- **📱 Responsive**: Works great on both desktop and mobile devices.
 
-## How to Play
+## 🚀 Running the Game
 
-1. Enter your username and click "Start Game"
-2. Try to guess the secret word
-3. Each guess shows a rank number - lower is better (1 = correct!)
-4. Green = close, Orange = medium, Red = far
-5. When you find the word, see its definition and your time is saved to the leaderboard
+### With Database (Recommended)
 
-## Running the Game
+```bash
+# Install dependencies
+npm install
 
-Simply open `index.html` in a web browser, or serve it with any static file server:
+# Start the server
+npm start
+```
+
+Then navigate to `http://localhost:3000` in your browser.
+
+### Static Mode (No Database)
+
+Simply open `index.html` in a web browser. The game will use localStorage for the leaderboard.
 
 ```bash
 # Using Python
 python3 -m http.server 8080
 
-# Using Node.js (with http-server installed)
+# Using Node.js
 npx http-server
 ```
 
-Then navigate to `http://localhost:8080` in your browser.
+## 🎮 How to Play
 
-## Files
+1. Enter your username and click "Start Game"
+2. Try to guess the secret word
+3. Each guess shows a rank number - lower is better (1 = correct!)
+4. 🟢 Green = close, 🟡 Orange = medium, 🔴 Red = far
+5. When you find the word, see its definition and your time is saved to the leaderboard!
 
-- `index.html` - Main HTML structure
-- `styles.css` - Game styling
-- `game.js` - Game logic and functionality
+## 📁 Files
+
+- `index.html` - Enhanced game UI with animations
+- `styles.css` - Modern styling with CSS animations
+- `game.js` - Game logic with API integration
+- `server.js` - Express.js backend server
+- `package.json` - Node.js dependencies
+- `contextoo.db` - SQLite database (created automatically)
+
+## 🛠️ Tech Stack
+
+- **Frontend**: HTML5, CSS3 (with animations), Vanilla JavaScript
+- **Backend**: Node.js, Express.js
+- **Database**: SQLite (better-sqlite3)
+- **Fonts**: Google Fonts (Poppins)

@@ -132,6 +132,11 @@ let previousScreen = "game-screen";
 // Leaderboard storage key
 const LEADERBOARD_KEY = "contextoo_leaderboard";
 
+// Constants for random rank generation and leaderboard
+const MAX_RANDOM_RANK = 100;
+const MIN_RANDOM_RANK = 10;
+const MAX_LEADERBOARD_ENTRIES = 50;
+
 // Initialize the game
 function init() {
     loadLeaderboard();
@@ -224,7 +229,7 @@ function makeGuess() {
         rank = WORD_SIMILARITIES[currentWord][guess];
     } else {
         // For words not in our list, assign a random high rank
-        rank = Math.floor(Math.random() * 100) + 10;
+        rank = Math.floor(Math.random() * MAX_RANDOM_RANK) + MIN_RANDOM_RANK;
     }
     
     // Add guess to list
@@ -339,8 +344,8 @@ function saveToLeaderboard(username, time, guesses, word) {
     // Sort by time (fastest first)
     leaderboard.sort((a, b) => a.time - b.time);
     
-    // Keep only top 50
-    const trimmed = leaderboard.slice(0, 50);
+    // Keep only top entries
+    const trimmed = leaderboard.slice(0, MAX_LEADERBOARD_ENTRIES);
     
     localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(trimmed));
 }

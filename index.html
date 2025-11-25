@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTEXTOo - Word Guessing Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>CONTEXTOo</h1>
+        
+        <!-- Username Entry Screen -->
+        <div id="username-screen" class="screen">
+            <h2>Welcome!</h2>
+            <p>Enter your username to start playing</p>
+            <input type="text" id="username-input" placeholder="Enter username" maxlength="20">
+            <button id="start-btn" onclick="startGame()">Start Game</button>
+        </div>
+        
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <span id="player-name"></span>
+                <span id="timer">Time: 0s</span>
+            </div>
+            <p class="instructions">Guess the word! The closer your guess, the lower the number.</p>
+            <div class="guess-input-container">
+                <input type="text" id="guess-input" placeholder="Enter your guess">
+                <button onclick="makeGuess()">Guess</button>
+            </div>
+            <p id="guess-count">Guesses: 0</p>
+            <div id="guesses-list"></div>
+            <button class="secondary-btn" onclick="showLeaderboard()">View Leaderboard</button>
+            <button class="secondary-btn" onclick="giveUp()">Give Up</button>
+        </div>
+        
+        <!-- Win Screen -->
+        <div id="win-screen" class="screen hidden">
+            <h2>🎉 Congratulations!</h2>
+            <p id="win-message"></p>
+            <div id="word-definition" class="definition-box"></div>
+            <p id="final-stats"></p>
+            <button onclick="playAgain()">Play Again</button>
+            <button class="secondary-btn" onclick="showLeaderboard()">View Leaderboard</button>
+        </div>
+        
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen hidden">
+            <h2>🏆 Leaderboard</h2>
+            <p class="leaderboard-subtitle">Fastest Guessers</p>
+            <div id="leaderboard-list"></div>
+            <button onclick="closeLeaderboard()">Back</button>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,13 +1,15 @@
 const express = require('express');
 const cors = require('cors');
+const rateLimit = require('express-rate-limit');
 const Database = require('better-sqlite3');
 const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Initialize SQLite database
-const db = new Database('contextoo.db');
+// Initialize SQLite database (configurable via environment variable)
+const DB_PATH = process.env.DB_PATH || 'contextoo.db';
+const db = new Database(DB_PATH);
 
 // Create tables
 db.exec(`
@@ -25,9 +27,19 @@ db.exec(`
 db.exec(`CREATE INDEX IF NOT EXISTS idx_scores_time ON scores(time)`);
 db.exec(`CREATE INDEX IF NOT EXISTS idx_scores_created ON scores(created_at)`);
 
+// Rate limiting configuration
+const limiter = rateLimit({
+    windowMs: 60 * 1000, // 1 minute
+    max: 100, // limit each IP to 100 requests per windowMs
+    message: { error: 'Too many requests, please try again later' },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(limiter);
 app.use(express.static(path.join(__dirname)));
 
 // API Routes
@@ -119,14 +131,7 @@ app.get('/', (req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-    console.log(`
-╔═══════════════════════════════════════════════════════╗
-║                                                       ║
-║   🎮 CONTEXTOo Game Server                           ║
-║                                                       ║
-║   Server running at: http://localhost:${PORT}          ║
-║   Database: SQLite (contextoo.db)                    ║
-║                                                       ║
-╚═══════════════════════════════════════════════════════╝
-    `);
+    console.log(`\n🎮 CONTEXTOo Game Server`);
+    console.log(`   Server: http://localhost:${PORT}`);
+    console.log(`   Database: ${DB_PATH}\n`);
 });

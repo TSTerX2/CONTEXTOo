@@ -15,29 +15,46 @@ A beautiful, interactive Contexto-like word guessing game with SQLite database f
 
 ## 🚀 Running the Game
 
-### With Database (Recommended)
+### Prerequisites
+
+- **Node.js** v16 or higher ([Download here](https://nodejs.org/))
+- **Build tools** for native dependencies (see [TROUBLESHOOTING.md](TROUBLESHOOTING.md) if you have issues)
+
+### Quick Start (With Database - Recommended)
 
 ```bash
-# Install dependencies
+# 1. Install dependencies
 npm install
 
-# Start the server
+# 2. Start the server
 npm start
 ```
 
 Then navigate to `http://localhost:3000` in your browser.
 
-### Static Mode (No Database)
+**Having build issues?** See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for solutions.
 
-Simply open `index.html` in a web browser. The game will use localStorage for the leaderboard.
+### Alternative: Static Mode (No Build Required)
 
+If you just want to play without building, simply open `index.html` in a web browser:
+
+**Option 1: Direct open**
+- Double-click `index.html` to open in your browser
+- Works immediately, no installation needed!
+
+**Option 2: Using Python**
 ```bash
-# Using Python
 python3 -m http.server 8080
-
-# Using Node.js
-npx http-server
+# Open http://localhost:8080
 ```
+
+**Option 3: Using Node.js**
+```bash
+npx http-server -p 8080
+# Open http://localhost:8080
+```
+
+> **Note:** Static mode uses localStorage instead of SQLite database.
 
 ## 🎮 How to Play
 
